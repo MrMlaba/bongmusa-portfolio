@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Professional Dark Portfolio Design System */
+    --background: 220 25% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 220 20% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 220 20% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 220 25% 8%;
+
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 220 15% 15%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 91% 60%;
+    --accent-foreground: 220 25% 8%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 15%;
+    --ring: 217 91% 60%;
+
+    --radius: 0.75rem;
+
+    /* Professional Portfolio Specific Tokens */
+    --hero-gradient: linear-gradient(135deg, hsl(220 25% 8%), hsl(217 30% 12%));
+    --card-gradient: linear-gradient(135deg, hsl(220 20% 12%), hsl(220 15% 15%));
+    --accent-gradient: linear-gradient(135deg, hsl(217 91% 60%), hsl(200 100% 70%));
+    --skill-gradient: linear-gradient(90deg, hsl(217 91% 60%), hsl(200 100% 70%));
+    
+    --glow-blue: 0 0 40px hsl(217 91% 60% / 0.3);
+    --glow-subtle: 0 10px 30px hsl(220 25% 8% / 0.5);
+    --shadow-professional: 0 10px 25px -3px hsl(220 25% 8% / 0.5);
+    
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
