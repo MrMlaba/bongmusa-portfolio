@@ -41,7 +41,6 @@ const ProjectsSection = () => {
       title: 'Signal/Network Detection',
       description: 'A mobile/web app that generates a heatmap of network signal strength around your location, shows nearby cell towers, and helps you stay connected by visualizing coverage and recommending optimal spots.',
       icon: Wifi,
-      // TODO: replace the placeholder with your actual deployed URL
       liveUrl: 'https://signal-seekr-main.vercel.app',
       tech: ['React', 'Geolocation', 'Heatmap Visualization', 'Cell Tower Mapping', 'Signal Analysis'],
       highlights: ['Real-time signal heatmaps based on crowd-sourced measurements', 'Nearby tower detection and details', 'History of connectivity and recommendations to improve reception', 'Exportable coverage reports'],
@@ -148,6 +147,19 @@ const ProjectsSection = () => {
                   <ExternalLink className="h-4 w-4 mr-2" />
                   Details
                 </Button>
+
+                {project.liveUrl && (
+                  <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-block">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-smooth"
+                    >
+                      <ExternalLink className="h-4 w-4 mr-2" />
+                      Live
+                    </Button>
+                  </a>
+                )}
               </div>
             </Card>
           ))}
