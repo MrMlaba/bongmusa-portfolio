@@ -66,7 +66,7 @@ const ContactSection = () => {
             <span className="bg-accent-gradient bg-clip-text text-transparent">Let's Connect</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            I'm always interested in discussing software development and engineering opportunities — building maintainable applications, developer tooling, and products that solve real user problems.
+            I'm always interested in discussing software development and engineering opportunities building maintainable applications, developer tooling, and products that solve real user problems.
           </p>
         </div>
 
