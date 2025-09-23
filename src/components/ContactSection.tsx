@@ -15,7 +15,7 @@ const ContactSection = () => {
     {
       icon: Mail,
       label: 'Email',
-      value: 'bongmusamlaba4@gmail.com',
+      value: 'bongumusamlaba4@gmail.com',
       link: 'mailto:bongumusamlaba4@gmail.com',
       description: 'Get in touch for opportunities and collaborations'
     },
@@ -36,8 +36,8 @@ const ContactSection = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/bongmusamlaba',
-      link: 'https://linkedin.com/in/bongumusa-mlaba',
+      value: 'linkedin.com/in/bongumusamlaba',
+      link: 'https://linkedin.com/in/bongumusa-mlondi-9b54462ab',
       description: 'Connect for professional networking'
     },
     {
