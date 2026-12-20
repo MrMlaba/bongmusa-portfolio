@@ -36,8 +36,8 @@ const ContactSection = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      value: 'linkedin.com/in/bongumusamlaba',
-      link: 'https://linkedin.com/in/bongumusa-mlondi',
+      value: 'linkedin.com/in/bongumusa-mlaba',
+      link: 'https://linkedin.com/in/bongumusa-mlaba',
       description: 'Connect for professional networking'
     },
     {
@@ -45,7 +45,7 @@ const ContactSection = () => {
       label: 'Location',
       value: 'Durban, South Africa',
       link: null,
-      description: 'Based in Durban, open to remote opportunities'
+      description: 'Based in Durban, willing to relocate and open to remote work'
     }
   ];
 
@@ -59,7 +59,7 @@ const ContactSection = () => {
   ];
 
   return (
-    <section id="contact" className="py-20 bg-muted/20 relative">
+    <section id="contact" className="py-20 bg-background relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <h2 className="text-3xl sm:text-4xl font-bold mb-4">
@@ -106,8 +106,8 @@ const ContactSection = () => {
             <Card className="mt-8 p-8 bg-card-gradient border-border/50 shadow-professional text-center">
               <h3 className="text-xl font-semibold mb-4">Ready to Collaborate?</h3>
               <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-                Whether you're looking for a project Mentoring, developer, or full-stack engineer, 
-                I'm excited to discuss how my skills can contribute to your next project or organization.
+                Whether you need a software engineer, a full-stack developer or a mentor for your students,
+                I'd be glad to talk about how I can contribute to your team or project.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Button 
@@ -149,16 +149,16 @@ const ContactSection = () => {
               <h3 className="font-semibold text-foreground mb-4">Availability</h3>
               <div className="space-y-4">
                 <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">Internships & Part-time</h4>
-                  <p className="text-sm text-muted-foreground">Currently seeking software developer and software engineering internships or part-time roles</p>
+                  <h4 className="text-sm font-medium text-foreground mb-2">Graduate & Junior Roles</h4>
+                  <p className="text-sm text-muted-foreground">Open to graduate and junior software engineer and developer roles, and willing to relocate</p>
                 </div>
                 <div>
                   <h4 className="text-sm font-medium text-foreground mb-2">Freelance Projects</h4>
                   <p className="text-sm text-muted-foreground">Available for web and application development, developer tooling, and automation projects</p>
                 </div>
                 <div>
-                  <h4 className="text-sm font-medium text-foreground mb-2">Full-time (2025)</h4>
-                  <p className="text-sm text-muted-foreground">Open to graduate positions in software development and software engineering</p>
+                  <h4 className="text-sm font-medium text-foreground mb-2">Mentoring</h4>
+                  <p className="text-sm text-muted-foreground">Happy to guide students who are starting their tech journey</p>
                 </div>
               </div>
             </Card>

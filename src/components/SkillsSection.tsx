@@ -1,35 +1,80 @@
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { 
-  Code2, 
-  Database, 
-  Cloud, 
-  Brain, 
-  Shield, 
-  Lightbulb, 
-  Users, 
-  Search, 
-  MessageSquare 
+import {
+  Code2,
+  Server,
+  MonitorSmartphone,
+  Database,
+  ClipboardCheck,
+  Cloud,
+  Layers,
+  Bot,
+  Shield,
+  Brain,
+  Lightbulb,
+  Search,
+  MessageSquare,
+  Handshake,
 } from 'lucide-react';
 
+const technicalSkills = [
+  {
+    category: 'Languages',
+    icon: Code2,
+    skills: ['C#', 'Python', 'SQL', 'Java', 'TypeScript', 'JavaScript', 'Dart'],
+  },
+  {
+    category: 'Back End, APIs & Integrations',
+    icon: Server,
+    skills: ['ASP.NET Core', 'Entity Framework Core', 'REST APIs', 'OData', 'Flask', 'Django', 'Node.js / Express', 'FastAPI', 'Jakarta EE (JPA, EJB)', 'JWT & OAuth 2.0'],
+  },
+  {
+    category: 'Front End & Mobile',
+    icon: MonitorSmartphone,
+    skills: ['React', 'Next.js', 'Tailwind CSS', 'HTML & CSS', 'Streamlit', 'Flutter', 'React Native', 'Progressive Web Apps'],
+  },
+  {
+    category: 'Databases',
+    icon: Database,
+    skills: ['PostgreSQL', 'Azure SQL (SQL Server)', 'MySQL', 'Redis', 'Supabase', 'Firebase', 'Versioned migrations (EF Core, Prisma)'],
+  },
+  {
+    category: 'Testing & Quality',
+    icon: ClipboardCheck,
+    skills: ['System testing & test reports', 'xUnit', 'Vitest', 'Jest', 'Playwright', 'Production debugging', 'Dependabot, Semgrep, Gitleaks, Trivy'],
+  },
+  {
+    category: 'Cloud & DevOps',
+    icon: Cloud,
+    skills: ['Microsoft Azure', 'AWS (EC2, VPC, IAM)', 'Google Cloud Platform', 'Docker', 'Kubernetes', 'Terraform', 'GitHub Actions (CI/CD)', 'Vercel & Render', 'Prometheus & Grafana'],
+  },
+  {
+    category: 'Software Design',
+    icon: Layers,
+    skills: ['Object-oriented design', 'Layered (clean) architecture', 'Dependency injection', 'Role-based access control', 'Audit logging', 'Design-decision records'],
+  },
+  {
+    category: 'AI & Automation',
+    icon: Bot,
+    skills: ['AI-assisted development (Claude Code)', 'Python automation', 'pandas', 'OpenCV', 'scikit-learn', 'Computer vision'],
+  },
+  {
+    category: 'Cybersecurity',
+    icon: Shield,
+    skills: ['Ethical hacking', 'Penetration testing', 'Security analysis', 'Threat assessment'],
+  },
+];
+
+const softSkills = [
+  { skill: 'Problem-solving', icon: Lightbulb, description: 'Tracing production issues to their cause and fixing them for good, not only for today.' },
+  { skill: 'System Testing', icon: ClipboardCheck, description: 'Testing every new system before it goes to production and writing a clear report on what I found.' },
+  { skill: 'Working with Clients', icon: Handshake, description: 'Meeting users on site to understand their needs, then supporting them once the system is live.' },
+  { skill: 'Communication', icon: MessageSquare, description: 'Clear documentation, test reports, client visit reports and technical presentations.' },
+  { skill: 'Critical Thinking', icon: Brain, description: 'Weighing design trade-offs and writing down why a decision was made.' },
+  { skill: 'Research & Analysis', icon: Search, description: 'Investigating frameworks, libraries and best practices before committing to a design.' },
+];
+
 const SkillsSection = () => {
-  const technicalSkills = [
-    { category: 'Programming Languages', icon: Code2, skills: ['Python', 'JavaScript', 'Java', 'TypeScript', 'SQL'] },
-    { category: 'Web Frameworks', icon: Code2, skills: ['Flask framework', 'Django framework', 'React', 'Next.js'] },
-    { category: 'Mobile & Cross-Platform', icon: Code2, skills: ['Flutter', 'React Native'] },
-    { category: 'Databases & Backend', icon: Database, skills: ['SQL', 'Firebase', 'PostgreSQL','Supabase', 'REST APIs'] },
-    { category: 'Fundamental Concepts', icon: Cloud, skills: ['Google Cloud Platform', 'GCP Migration', 'SLA Design'] },
-    { category: 'AI & Machine Learning', icon: Brain, skills: ['OpenCV', 'scikit-learn', 'ML Algorithms', 'Computer Vision'] },
-    { category: 'Cybersecurity fundamentals', icon: Shield, skills: ['Ethical Hacking', 'Penetration Testing', 'Security Analysis', 'Threat Assessment'] },
-  ];
-
-  const softSkills = [
-    { skill: 'Problem-solving', icon: Lightbulb, description: 'Analytical approach to complex technical challenges' },
-  { skill: 'Critical Thinking', icon: Brain, description: 'Strategic evaluation of system design trade-offs and architecture' },
-    { skill: 'Communication', icon: MessageSquare, description: 'Clear documentation and technical presentations' },
-  { skill: 'Research & Analysis', icon: Search, description: 'Deep investigation of frameworks, libraries, and best practices to inform design decisions' },
-  ];
-
   return (
     <section id="skills" className="py-20 bg-background relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -38,7 +83,8 @@ const SkillsSection = () => {
             <span className="bg-accent-gradient bg-clip-text text-transparent">Technical Expertise</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            A comprehensive skill set focused on software development and engineering, backed by hands-on project work and continuous learning in modern web and application technologies.
+            Skills I use in production at work and in my own projects, from C# and Python back ends to testing, cloud
+            and DevOps.
           </p>
         </div>
 
@@ -46,8 +92,8 @@ const SkillsSection = () => {
         <div className="mb-16">
           <h3 className="text-2xl font-semibold mb-8 text-center">Technical Skills</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {technicalSkills.map((category, index) => (
-              <Card key={index} className="p-6 bg-card-gradient border-border/50 shadow-glow-subtle hover:shadow-professional transition-smooth group">
+            {technicalSkills.map((category) => (
+              <Card key={category.category} className="p-6 bg-card-gradient border-border/50 shadow-glow-subtle hover:shadow-professional transition-smooth group">
                 <div className="flex items-center space-x-3 mb-4">
                   <div className="p-2 rounded-lg bg-primary/20 group-hover:bg-primary/30 transition-smooth">
                     <category.icon className="h-5 w-5 text-primary" />
@@ -55,10 +101,10 @@ const SkillsSection = () => {
                   <h4 className="font-semibold text-foreground">{category.category}</h4>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {category.skills.map((skill, skillIndex) => (
-                    <Badge 
-                      key={skillIndex} 
-                      variant="secondary" 
+                  {category.skills.map((skill) => (
+                    <Badge
+                      key={skill}
+                      variant="secondary"
                       className="bg-secondary/80 text-secondary-foreground hover:bg-primary hover:text-primary-foreground transition-smooth cursor-default"
                     >
                       {skill}
@@ -74,8 +120,8 @@ const SkillsSection = () => {
         <div>
           <h3 className="text-2xl font-semibold mb-8 text-center">Core Competencies</h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {softSkills.map((skill, index) => (
-              <Card key={index} className="p-6 bg-card-gradient border-border/50 shadow-glow-subtle hover:shadow-professional transition-smooth group">
+            {softSkills.map((skill) => (
+              <Card key={skill.skill} className="p-6 bg-card-gradient border-border/50 shadow-glow-subtle hover:shadow-professional transition-smooth group">
                 <div className="flex items-start space-x-4">
                   <div className="p-3 rounded-full bg-skill-gradient group-hover:shadow-glow-blue transition-smooth">
                     <skill.icon className="h-6 w-6 text-primary-foreground" />
@@ -100,7 +146,9 @@ const SkillsSection = () => {
             </div>
             <h3 className="text-xl font-semibold mb-4">Specialized Focus Areas</h3>
             <p className="text-muted-foreground max-w-3xl mx-auto">
-              My focus is on building high-quality softwares: well-architected, maintainable, and designed to solve real user problems. I apply engineering best-practices across the full stack to deliver reliable products.
+              I focus on high-quality software: well-architected, tested before it ships, careful with money and data,
+              and built to solve real user problems. I apply engineering best practices across the full stack to deliver
+              reliable products.
             </p>
           </Card>
         </div>

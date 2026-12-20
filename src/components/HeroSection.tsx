@@ -1,4 +1,4 @@
-import { ChevronDown, Shield, Brain, Code2, Download, Mic, MicOff } from 'lucide-react';
+import { ChevronDown, Layers, ClipboardCheck, Code2, Download, Mic, MicOff } from 'lucide-react';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -10,22 +10,22 @@ import profileImage from '@/assets/profile-hero.jpg';
 type Speaker = 'Alex' | 'Sarah' | 'Marcus';
 
 const PANEL_SCRIPT: { speaker: Speaker; text: string }[] = [
-  { speaker: 'Alex', text: "Alright, let's talk about someone who's been making real waves in the South African tech scene — Bongumusa Mlaba. Sarah, you've been following his work closely. What's your take?" },
-  { speaker: 'Sarah', text: "What strikes me first is that he's genuinely solution-driven. He doesn't write code for the sake of it — he builds things that solve real problems for real communities by seeing the gaps and challenges face by our communities. He's a ICT graduate based in Durban, recently graduated his Honours in ICT at Durban University of Technology on this year at 19th of May, and i'll like to congratulate him for that." },
-  { speaker: 'Marcus', text: "Wow! that's impressive, congrat. And let me jump in — because from a professional standpoint, his project portfolio is not what you'd expect from a student. On his Academics He built a Biometric Voting System using fingerprint for tamper-proof elections. the fingerprint were captured and authenticated by his smartphone as he also explained in his presentation that he didn't have budget for a dedicated device that is real biometric scanner to do all that but he came up with a creative solution to build biometric scanner in android studio to delivery a quality prototype ontime. That's production-grade thinking." },
-  { speaker: 'Alex', text: "A biometric voting system — that's ambitious. What else has he built?" },
-  { speaker: 'Sarah', text: "The one that really impressed me is the eThekwini Vendor System — a progressive web app for the municipality. It supports eleven languages, works offline, has emergency GPS alerts, payment processing, interactive maps, and an AI assistant for vendors. That's a real civic tech product. that application was for GovTech hackathon 2025 and got 3rd place with his team." },
-  { speaker: 'Marcus', text: "And there's the Rural High School Application System — built specifically for families in low-connectivity areas so students can apply to school without traveling long distances and have many options to apply at many schools in just a few clicks. That tells you something about who he is as a person. He thinks about the people technology often leaves behind as he say the application is still in progress which means there is more to come and enhancements." },
+  { speaker: 'Alex', text: "Alright, let's talk about someone making real waves in the South African tech scene: Bongumusa Mlaba. Sarah, you've been following his work. What's your take?" },
+  { speaker: 'Sarah', text: "What strikes me first is that he's solution-driven. He doesn't write code for the sake of it. He builds things that solve real problems for real communities. He's based in Durban and holds a Bachelor of ICT and an ICT Honours degree from the Durban University of Technology." },
+  { speaker: 'Marcus', text: "And he's already doing it professionally. Since March 2025 he's been at IGS Solutions, working on production performance management systems for South African municipalities. He builds Python and SQL integrations over OData and Azure SQL, and every one protects live data with a preview, a backup and an audit log." },
+  { speaker: 'Alex', text: "Production systems for municipalities. That's a serious responsibility." },
+  { speaker: 'Sarah', text: "It is, and he takes quality seriously. He system-tests every new system before it goes to production and writes a test report on what he finds. He also goes on site to understand what clients need, and supports the users once a system is live." },
+  { speaker: 'Marcus', text: "Outside work, look at his Enterprise Commerce API. It's a layered C# and .NET API with 179 automated tests that run in GitHub Actions on every change, and those tests caught a real transaction bug. That's production-grade thinking." },
+  { speaker: 'Alex', text: "What about competitions?" },
+  { speaker: 'Sarah', text: "He wrote the code for his team's DSAC Reporting and Oversight Platform, which won first place at the GovTech Hackathon 2026. Thirty-two funded public entities report their budgets, spending and KPIs on it, with all money calculated in whole cents. A year earlier, his team placed third at GovTech 2025 with the eThekwini Vendor System, a multilingual app for street vendors." },
+  { speaker: 'Marcus', text: "And there's the School Application and Management Platform. It runs live, so students in rural areas can apply to high schools without travelling long distances, and he diagnosed and fixed a production outage on it himself. He thinks about the people technology often leaves behind." },
   { speaker: 'Alex', text: "So there's a social conscience behind the work, not just technical ambition?" },
-  { speaker: 'Sarah', text: "Absolutely. And it shows across everything he does. He's was also a Science Judge at the Eskom Expo for Young Scientists — mentoring high school learners and evaluating their STEM projects. That's someone investing in the next generation." },
-  { speaker: 'Marcus', text: "From a hiring perspective, what I appreciate is the technical breadth. Python, Java, TypeScript, JavaScript, React, Flask framework, Django framework, Flutter and C# as first language he learnt in his first year at university than followed with python for the rest of the years, that a good foundation. Add OpenCV for computer vision, scikit-learn for machine learning, Knows about APIs, Databases, SQL queries. He's not siloed." },
-  { speaker: 'Alex', text: "Wow!Any standout achievements beyond the projects?" },
-  { speaker: 'Sarah', text: "He placed third at the GovTech Hackathon in 2025 as i mentioned earlier — a 48-hour competition building real solutions for government challenges. Competed against developers from across South Africa. But he firstly participated in the Telkom Hackathon and Local AI hackathon in same year 2025 than his 3rd hackthon was GovTech." },
-  { speaker: 'Marcus', text: "He holds certifications in Cybersecurity and IoT from Cisco, Python programming, AWS Technical Essentials, and many more. There's a consistent pattern of intentional, self-directed learning." },
-  { speaker: 'Alex', text: "So if someone's listening and thinking about reaching out — what's the bottom line?" },
-  { speaker: 'Sarah', text: "Bongumusa is a builder. Someone who sees a gap in the world — whether it's electoral fraud, poor school access, or disconnected communities — and asks: how can I use technology to fix this? That mindset is genuinely rare." },
-  { speaker: 'Marcus', text: "He's open to opportunities right now. Internships, part-time roles, freelance projects, graduate positions — based in Durban also willing to relocate, open to remote work. If you're building something that matters and need someone with technical depth and real drive, reach out and if there a students that need guidance in their tech journey his available to mentor that what he also enjoys to do. The contact details are right on this page." },
-  { speaker: 'Alex', text: "There you have it. Bongumusa Mlaba — solution-driven, technically sharp, community-minded, and ready to make an impact. Don't sleep on this one." },
+  { speaker: 'Sarah', text: "Absolutely. He's also a science judge at the Eskom Expo for Young Scientists, giving high school learners feedback on their STEM projects. That's someone investing in the next generation." },
+  { speaker: 'Marcus', text: "From a hiring perspective, I like the breadth: C#, Python, SQL, Java and TypeScript, React and Next.js, Docker, Kubernetes, Terraform and AWS. He holds certificates from Cisco and AWS and from the Fasset and SAIGA Cybersecurity Skills programme, and he uses AI-assisted tools like Claude Code every day." },
+  { speaker: 'Alex', text: "So if someone's listening and thinking about reaching out, what's the bottom line?" },
+  { speaker: 'Sarah', text: "Bongumusa is a builder. He sees a gap, whether it's school access, public-sector reporting or how people save money, and asks how technology can fix it. That mindset is genuinely rare." },
+  { speaker: 'Marcus', text: "He's open to graduate and junior software engineering roles right now. He's based in Durban, willing to relocate and open to remote work. The contact details are right on this page." },
+  { speaker: 'Alex', text: "There you have it. Bongumusa Mlaba: solution-driven, technically sharp, community-minded and ready to make an impact. Don't sleep on this one." },
 ];
 
 const SPEAKER_CONFIG: Record<Speaker, { color: string; bgActive: string; role: string; initial: string; pitchOffset: number; rateOffset: number }> = {
@@ -165,7 +165,7 @@ const VoicePanelButton = () => {
 // Typing Animation
 // ─────────────────────────────────────────────────────────────────────────────
 const AnimatedName = () => {
-  const phrases = ['Bongumusa Mlaba', 'A Solution-Driven Individual', 'A Student with goal of becoming a Software Engineer'];
+  const phrases = ['Bongumusa Mlaba', 'A Graduate Software Engineer', 'A Solution-Driven Builder'];
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
   const [forward, setForward] = useState(true);
@@ -233,12 +233,12 @@ const HeroSection = () => {
                 <AnimatedName />
               </h1>
               <p className="text-xl text-muted-foreground max-w-2xl">
-                I'm a solution-driven Individual with goal of becoming a Professional/well skilled Software Engineer. I build and come up with reliable, maintainable technology solutions that fuels innovation, strengthens communities, empowers organisations and creates a lasting impact on the world.
+                I'm an ICT Honours graduate building and testing production software for South African municipalities at IGS Solutions. I build reliable, maintainable technology that fuels innovation, strengthens communities, empowers organisations and creates a lasting impact on the world.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-4 justify-center lg:justify-start">
-              {[{ icon: Shield, label: 'Software Development' }, { icon: Brain, label: 'Software Engineering' }, { icon: Code2, label: 'Full-Stack Development' }].map(({ icon: Icon, label }, i) => (
+              {[{ icon: Code2, label: 'Software Engineering' }, { icon: Layers, label: 'Full-Stack Development' }, { icon: ClipboardCheck, label: 'System Testing' }].map(({ icon: Icon, label }, i) => (
                 <Card key={i} className="p-4 bg-card-gradient border-border/50 shadow-glow-subtle" style={{ opacity: isVisible ? 1 : 0, transform: isVisible ? 'translateY(0)' : 'translateY(20px)', transition: `opacity 0.6s ease ${0.3 + i * 0.1}s, transform 0.6s ease ${0.3 + i * 0.1}s` }}>
                   <div className="flex items-center space-x-3">
                     <Icon className="h-6 w-6 text-primary" />
